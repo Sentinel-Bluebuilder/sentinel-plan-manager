@@ -16,22 +16,21 @@ table.
 
 ### Font stack
 
-- **UI / display:** `Europa` (Bold 700, loaded as `@font-face` from
-  `/fonts/europa-bold.ttf`), fallback `-apple-system → Segoe UI → Roboto →
+- **UI / display:** `Outfit` (variable 100-900, SIL OFL, loaded as `@font-face` from
+  `/fonts/outfit-latin-wght-normal.woff2`), fallback `-apple-system → Segoe UI → Roboto →
   sans-serif`.
-  - Applied universally via `*, *::before, *::after { font-family: 'Europa'
+  - Applied universally via `*, *::before, *::after { font-family: 'Outfit'
     ... !important }` at `public/index.html:117`.
-  - Headings (`h1`, `h2`, `h3`, `.page-hero-title`) are forced to `Europa`
-    700 at line 118. No weight variance; we lean on size + letter-spacing
-    for hierarchy.
+  - Headings (`h1`, `h2`, `h3`, `.page-hero-title`) are forced to `Outfit`
+    600 at line 118; body text is 400.
   - Base body size `14px`, line-height `1.5`.
 - **Monospace (addresses, hashes, denoms, code):** `Noto Sans Mono` (loaded
   from jsDelivr CDN, weight 400), fallback `Liberation Mono → Consolas →
   ui-monospace → monospace`.
   - Exposed via `.mono` class and `var(--font-mono)`.
 - **Font vars:**
-  - `--font-display: 'Europa', -apple-system, 'Segoe UI', Roboto, sans-serif`
-  - `--font-serif:   'Europa', -apple-system, 'Segoe UI', sans-serif`
+  - `--font-display: 'Outfit', -apple-system, 'Segoe UI', Roboto, sans-serif`
+  - `--font-serif:   'Outfit', -apple-system, 'Segoe UI', sans-serif`
     (alias; we don't currently ship a serif — kept for future variants)
   - `--font-mono:    'Noto Sans Mono', 'Liberation Mono', Consolas,
     ui-monospace, monospace`
@@ -172,7 +171,7 @@ list before merge.
   token table above first.
 - **Light + dark tested visually.** Screenshot both themes for any UI
   change before merging. A forgotten var renders white-on-white silently.
-- **Font: `Europa` everywhere, `Noto Sans Mono` for machine strings.** No
+- **Font: `Outfit` everywhere, `Noto Sans Mono` for machine strings.** No
   third family. Do not reintroduce Filson Soft.
 - **Overflow visible on indicator bars.** Progress bars, status dots, and
   accent edges render outside their parent on purpose — a clipped glow is
